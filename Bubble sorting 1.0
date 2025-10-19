@@ -1,0 +1,38 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+
+#define MAXNUM 20
+
+int main()
+{
+	srand(time(NULL));
+	int num[MAXNUM];
+	int i,j;
+	
+	for (i=0;i<MAXNUM;i++){
+		num[i] = rand()%15+1;
+	}
+	
+	printf ("The original array is:\n");
+	for (i=0;i<MAXNUM;i++){
+		printf("%d ",num[i]);
+	}
+	
+	for (i=0;i<MAXNUM-1;i++){
+		for (j=0;j<MAXNUM-1;j++){
+			if(num[j]>num[j+1]){
+				int temp = num[j];
+				num[j] = num[j+1];
+				num[j+1] = temp;
+			}
+		}
+	}
+	
+	printf ("\n");
+	printf ("The array after ranking is:\n");
+	for (i=0;i<MAXNUM;i++){
+		printf("%d ",num[i]);
+	}
+	
+}
